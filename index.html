@@ -131,7 +131,7 @@ summary{padding:12px 16px;display:flex;align-items:center;gap:12px;cursor:pointe
 summary:focus-visible{outline-offset:-3px}
 summary::-webkit-details-marker{display:none}
 summary>svg{margin-left:auto;flex:none}
-details[open] summary{background:#f0fbf8;color:#164fae}
+details[open] summary{background:#f0fbf8;color:#0f715b}
 details[open] summary>svg{transform:rotate(180deg)}
 .detail{padding:17px 18px;gap:12px}
 .detail p,.detail a{overflow-wrap:anywhere}
@@ -152,7 +152,7 @@ select{appearance:none;width:100%;border:2px solid var(--line);background:#fff;p
 .check{display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:700}
 .check input{width:20px;height:20px;accent-color:var(--blue);margin:0}
 .numbers{display:grid;gap:8px;grid-template-columns:repeat(9,1fr)}
-.num{width:100%;min-height:40px;height:auto;aspect-ratio:1;padding:0;font-size:.98rem;border:1.5px solid transparent}
+.numbers .num{width:100%;min-height:40px;height:auto;aspect-ratio:1;padding:0;font-size:.98rem;border:1.5px solid transparent}
 .num.current{outline:2px solid var(--blue);outline-offset:1px}
 .legend{font-size:.92rem;color:var(--sub);display:flex;gap:14px;flex-wrap:wrap}.legend span{display:inline-flex;align-items:center;gap:6px}
 .mini{font-size:.89rem;min-height:36px;padding:0 12px;border-radius:10px}
@@ -225,6 +225,9 @@ select{appearance:none;width:100%;border:2px solid var(--line);background:#fff;p
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 .oral{font-size:1.04rem;line-height:1.62}.answer,.detail,.tag{overflow-wrap:anywhere}.answers{grid-template-columns:minmax(0,1fr)} .play .tag .pixel{filter:hue-rotate(-55deg)}
+summary>span:nth-child(2){overflow-wrap:anywhere;min-width:0}
+.list,details,.stack,.detail{min-width:0}
+@media (max-width:650px){.detail .row{flex-wrap:wrap;gap:8px}.feedback .row{flex-wrap:wrap;gap:4px}.detail .answersample{overflow-wrap:anywhere}.num{width:30px;height:30px}.numbers .num{min-width:0}.hud button{padding-inline:9px}}
 </style>
 <!--
 Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)
@@ -866,7 +869,7 @@ function noteList(){
 function notes(){
  return `<section class="panel stack">
   <div class="row"><h1 tabindex="-1">Қысқаша конспект</h1><span class="chip" id="noteCount"></span></div>
-  <label class="search">${icon('search',22)}<input id="term" type="search" autocomplete="off" aria-label="Тақырыпты іздеу" placeholder="Іздеу, мысалы Spring, Ansible, NGINX" value="${esc(noteTerm)}"></label>
+  <label class="search">${icon('search',22)}<input id="term" type="search" autocomplete="off" aria-label="Тақырыпты іздеу" placeholder="Тақырыпты іздеу" value="${esc(noteTerm)}"></label>
   <div class="filters">${['Барлығы','1-бөлім','2-бөлім','3-бөлім'].map((s,i)=>btn('filter',s,'',i-1,`aria-pressed="${notePart===i-1}"`)).join('')}</div>
   <p class="small">${notePart>=0?UNIT[notePart]:'Spring, Ansible және веб-қосымшаларды өрістету'}</p>
   <div class="list" id="notesList"></div>
